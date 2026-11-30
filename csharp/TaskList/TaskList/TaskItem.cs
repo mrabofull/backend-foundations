@@ -1,32 +1,31 @@
 ﻿using System;
+using System.Threading.Channels;
 
 namespace TaskList
 {
     internal class TaskItem
     {
-        private int id;
-        private string title;
-        private bool isDone;
-        private DateTime createdAtUtc;
+        public int Id { get; }
+        public string Title { get; } 
+        public bool IsDone { get; private set; } // anyone can read it, only TaskItem can change it
+        public DateTime CreatedAtUtc { get; } = DateTime.UtcNow;
 
         public TaskItem(int id, string title)
         {
-            this.id = id;
-            this.title = title;
-            this.isDone = false;
-            this.createdAtUtc = DateTime.UtcNow;
+            Id = id;
+            Title = title;
         }
 
-        public int GetId() { return id; }
-        public string GetTitle() { return title; }
-        public bool GetIsDone() { return isDone; }
-        public DateTime GetCreatedAtUtc() { return createdAtUtc; }
+        public void Complete() => IsDone = true; // Expression-bodied method
 
-        public void SetIsDone(bool isDone) { this.isDone = isDone; }
+        //public void Complete1()
+        //{
+        //    IsDone = true;
+        //}
 
         public override string ToString()
         {
-            return $"Id: {id}, Title: {title}, IsDone: {isDone}, Creation Date in UTC: {createdAtUtc}";
+            return $"Id: {Id}, Title: {Title}, IsDone: {IsDone}, Creation Date in UTC: {CreatedAtUtc}";
         }
     }
 }

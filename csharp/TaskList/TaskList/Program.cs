@@ -46,8 +46,18 @@ while (!exit)
             break;
         case 2:
             Console.Write("\nPlease enter the task title: ");
+
             string title = Console.ReadLine();
-            taskService.AddTask(title);
+
+            if (!string.IsNullOrEmpty(title))
+            {
+                taskService.AddTask(title);
+                Console.WriteLine($"Added task {title} successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Please enter a valid title.");
+            }
             break;
         case 3:
             {

@@ -15,19 +15,20 @@ namespace TaskList
         public void AddTask(string title)
         {
             tasks.Add(new TaskItem (nextId, title));
+            nextId++;
         }
-        public List<TaskItem> GetAllTasks()
+        public IReadOnlyCollection<TaskItem> GetAllTasks()
         {
-            return tasks;
+            return tasks.AsReadOnly();
         }
 
         public bool CompleteTask(int id)
         {
             foreach (var task in tasks)
             {
-                if (task.GetId() == id)
+                if (task.Id == id)
                 {
-                    task.SetIsDone(true);
+                    task.Complete();
                     return true;
                 }
             }
@@ -39,7 +40,7 @@ namespace TaskList
         {
             foreach (var task in tasks)
             {
-                if (task.GetId() == id)
+                if (task.Id == id)
                 {
                     tasks.Remove(task);
                     return true;
