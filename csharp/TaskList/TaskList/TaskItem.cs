@@ -16,7 +16,7 @@ namespace TaskList
             Title = title;
         }
 
-        public void Complete() => IsDone = true; // Expression-bodied method
+        public void Complete() => IsDone = true; // Expression-bodied method (Expression-bodied member is the general term. It covers several kinds of class members)
 
         //public void Complete1()
         //{
