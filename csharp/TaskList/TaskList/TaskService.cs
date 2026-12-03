@@ -33,11 +33,11 @@ namespace TaskList
 
         private void LoadTasks()
         {
-            //if (!File.Exists(filePath))
-            //{
-            //    // tasks = new List<TaskItem>();
-            //    return;
-            //}
+            if (!File.Exists(filePath))
+            {
+                // tasks = new List<TaskItem>();
+                return;
+            }
 
             string content = File.ReadAllText(filePath);
             tasks = JsonSerializer.Deserialize<List<TaskItem>>(content)?? new List<TaskItem>(); // ?? is called the null-coalescing operator. It checks whether the expression on its left is null.
