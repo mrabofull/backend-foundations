@@ -4,7 +4,7 @@ using System.Threading.Channels;
 
 namespace TaskList
 {
-    internal class TaskItem
+    public class TaskItem
     {
         public int Id { get; }
         public string Title { get; }
