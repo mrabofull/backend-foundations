@@ -7,7 +7,12 @@ using TaskList;
 
 Console.WriteLine("Welcome to the Task List App");
 bool exit = false;
-TaskService taskService = new TaskService();
+
+string projectDirectory = Directory.GetCurrentDirectory(); // Gets the project Directory
+string dataDirectory = Path.Combine(projectDirectory, "Data");
+Directory.CreateDirectory(dataDirectory);
+string filePath = Path.Combine(dataDirectory, "Task.json");
+TaskService taskService = new TaskService(filePath);
 
 while (!exit)
 {
@@ -49,9 +54,9 @@ while (!exit)
 
             string title = Console.ReadLine();
 
-            if (!string.IsNullOrEmpty(title))
+            bool result = taskService.AddTask(title);
+            if (result)
             {
-                taskService.AddTask(title);
                 Console.WriteLine($"Added task {title} successfully.");
             }
             else

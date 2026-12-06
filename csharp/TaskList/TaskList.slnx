@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="TaskList.Tests/TaskList.Tests.csproj" Id="d36247bf-77aa-43ca-adfe-cc6b99d1b2ca" />
   <Project Path="TaskList/TaskList.csproj" />
 </Solution>

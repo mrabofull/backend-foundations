@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace TaskList
 {
-    internal class TaskService
+    public class TaskService
     {
         // methods:
         //Build a TaskList console app with a menu: add, list, complete, delete.
@@ -13,12 +13,13 @@ namespace TaskList
         private List<TaskItem> tasks = new List<TaskItem>();
         private int nextId;
         private string filePath;
-        public TaskService()
+
+        // dependency injection:
+        // a class receives what it depends on instead of creating it itself. It makes code testable.
+        // public TaskService(string filepath) instead of having a public TaskService() and creating the path in the service
+        public TaskService(string filePath)
         {
-            string projectDirectory = Directory.GetCurrentDirectory();
-            string dataDirectory = Path.Combine(projectDirectory, "Data");
-            Directory.CreateDirectory(dataDirectory);
-            filePath = Path.Combine(dataDirectory, "Task.json");
+            this.filePath = filePath;
 
             LoadTasks();
             if (tasks.Count > 0)
@@ -54,12 +55,19 @@ namespace TaskList
             return tasks.AsReadOnly();
         }
 
-        public void AddTask(string title)
+        public bool AddTask(string title)
         {
-            tasks.Add(new TaskItem(nextId, title));
+            if (!string.IsNullOrEmpty(title))
+            {
+                tasks.Add(new TaskItem(nextId, title));
 
-            SaveTasks();
-            nextId++;
+                SaveTasks();
+                nextId++;
+                return true;
+            }
+
+            return false;
+
         }
 
         public bool CompleteTask(int id)
