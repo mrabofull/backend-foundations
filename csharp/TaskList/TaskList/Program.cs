@@ -52,7 +52,8 @@ while (!exit)
         case 2:
             Console.Write("\nPlease enter the task title: ");
 
-            string title = Console.ReadLine();
+            string title = Console.ReadLine() ?? "";
+            // string? title takes of the warning only from string? title = Console.ReadLine(); but keeps the warning at bool result = taskService.AddTask(title); but doing ?? "" solves both of the warnings
 
             bool result = taskService.AddTask(title);
             if (result)
